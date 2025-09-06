@@ -1,21 +1,61 @@
+
 import 'package:flutter/material.dart';
 import 'package:signup_signin_app_ui/auth_screen/signin_page.dart';
+import 'package:signup_signin_app_ui/auth_sir/auth_service.dart';
 import 'package:signup_signin_app_ui/ui_parts/app_button.dart';
 import 'package:signup_signin_app_ui/ui_parts/custom_input_box.dart';
 import 'package:signup_signin_app_ui/ui_parts/screen_bg.dart';
 
 // signup page widget
-class SignupPage extends StatelessWidget
+class SignupPage extends StatefulWidget
  {
-  const SignupPage({super.key});
+     const  SignupPage({super.key});
 
+  @override
+  State<SignupPage> createState() => _SignupPageState();
+}
+class _SignupPageState extends State<SignupPage> {
+
+final _emailController = TextEditingController();
+final _passwordController = TextEditingController();
+final _confirmPassController = TextEditingController();
+final authService = AuthService();
+
+void signUp()async{
+  final email = _emailController.text;
+  final password = _passwordController.text;
+  final confirmPassword= _confirmPassController.text;
+
+  if(password!=confirmPassword)
+  {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Password Don't Match!!")));
+    return ;    //blank return
+  }
+  try{
+     await authService.signUpWithEmailPassword(email, password);  
+    // reg successfull
+    if(mounted)
+    {
+       ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Registration Successful!!")));
+    }
+  }
+  catch(e){
+
+    if(mounted){
+     ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Error: $e"))); 
+    }
+  }
+}
   @override
   Widget build(BuildContext context) 
   {
     return Scaffold(
       body: Stack(
         children: [
-         // Background(), 
+           // Background(), 
          const ScreenBg(),   // show background image
  
           Align(
@@ -44,19 +84,25 @@ class SignupPage extends StatelessWidget
                   const SizedBox(height: 20),
 
                   // email field
-                  CustomTextField(label: 'Email'),
+                  CustomTextField(
+                    controller: _emailController,
+                    label: 'Email'),
                   const SizedBox(height: 10),
 
                   // password field
-                  CustomTextField(label: 'Password', obscureText: true),
+                  CustomTextField(
+                    controller: _passwordController,
+                    label: 'Password', obscureText: true),
                   const SizedBox(height: 10),
 
                   // confirm password field
-                  CustomTextField(label: 'Confirm Password', obscureText: true),
+                  CustomTextField(
+                    controller: _confirmPassController,
+                    label: 'Confirm Password', obscureText: true),
                   const SizedBox(height: 20),
 
                   // signup button
-                  CustomButton(text: 'Sign Up', onPressed: () {}),
+                  CustomButton(text: 'Sign Up', onPressed: signUp),
                   const SizedBox(height: 10),
 
                   // already account text
@@ -92,3 +138,4 @@ class SignupPage extends StatelessWidget
     );
   }
 } 
+

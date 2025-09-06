@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 class ScreenBg extends StatelessWidget 
 {
   const ScreenBg({super.key});
-
   @override
   Widget build(BuildContext context) 
   {
@@ -19,7 +18,7 @@ class ScreenBg extends StatelessWidget
             fit: BoxFit.cover, // cover the full area
           ),
         ),
-
+        
         // back arrow button on top left
         Positioned(
           top: 20,

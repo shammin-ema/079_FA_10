@@ -13,7 +13,6 @@ class CustomButton extends StatelessWidget
     required this.onPressed,
   }
   );
-
   @override
   Widget build(BuildContext context) 
   {
@@ -28,7 +27,6 @@ class CustomButton extends StatelessWidget
           ),
 
         ),
-
         onPressed: onPressed, // button click
         child: Text(
           text,
